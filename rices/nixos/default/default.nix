@@ -1,9 +1,14 @@
-{ config, inputs, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
-    ./programs.nix
+    ./programs
+    ./services
     ./systemPackages.nix
-    ./skwd-wall.nix
   ];
 }
