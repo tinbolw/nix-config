@@ -1,5 +1,5 @@
 {
   imports = [
-    ../shared/niri
+    ./glide-edit.nix
   ];
 }

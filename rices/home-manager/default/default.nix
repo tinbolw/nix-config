@@ -1,5 +1,6 @@
 {
   imports = [
-    ./niri.nix
+    ../shared/niri
+    ./niri
   ];
 }
