@@ -89,20 +89,6 @@
         passes = lib.mkDefault 4;
         offset = lib.mkDefault 1.0;
       };
-
-      window-rule._children = lib.mkDefault [
-        {
-          match._props.app-id = "^org\\.wezfurlong\\.wezterm$";
-          default-column-width = { };
-        }
-        {
-          match._props = {
-            app-id = "firefox$";
-            title = "^Picture-in-Picture$";
-          };
-          open-floating = true;
-        }
-      ];
     };
   };
 }
