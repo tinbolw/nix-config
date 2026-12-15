@@ -75,12 +75,6 @@
         struts = { };
       };
 
-      _children = lib.mkDefault [
-        {
-          spawn-at-startup._args = [ "waybar" ];
-        }
-      ];
-
       hotkey-overlay = {
         skip-at-startup = lib.mkDefault { };
       };
@@ -94,11 +88,6 @@
       blur = {
         passes = lib.mkDefault 4;
         offset = lib.mkDefault 1.0;
-      };
-
-      cursor = {
-        xcursor-theme = lib.mkDefault "oguri-cap-multi";
-        xcursor-size = lib.mkDefault 24;
       };
 
       window-rule._children = lib.mkDefault [

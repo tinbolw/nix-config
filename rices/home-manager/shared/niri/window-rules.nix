@@ -158,12 +158,6 @@
     # (This example rule is commented out with a "/-" in front.)
     {
       window-rule = {
-        geometry-corner-radius = 10;
-        clip-to-geometry = true;
-      };
-    }
-    {
-      window-rule = {
         _children = [
           { match._props.is-floating = true; }
 
