@@ -16,6 +16,7 @@
         jnoortheen.nix-ide
       ];
       userSettings = {
+        "editor.lineNumbers" = "relative";
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "nixd";
         "nix.serverSettings" = {
