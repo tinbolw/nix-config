@@ -17,6 +17,8 @@
       ];
       userSettings = {
         "editor.lineNumbers" = "relative";
+        "editor.textMateWebAssembly" = true;
+        "editor.experimentalGpuAcceleration" = "on";
         "nix.enableLanguageServer" = true;
         "nix.serverPath" = "nixd";
         "nix.serverSettings" = {
