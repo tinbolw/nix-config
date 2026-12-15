@@ -1,3 +1,4 @@
+{ lib, ... }:
 {
   wayland.windowManager.niri = {
     enable = true;
@@ -7,58 +8,68 @@
       input = {
         keyboard = {
           xkb = { };
-          numlock = { };
+          numlock = lib.mkDefault { };
         };
 
         touchpad = {
-          tap = { };
-          natural-scroll = { };
+          natural-scroll = lib.mkDefault { };
+          dwt = lib.mkDefault { };
+          scroll-factor._props = {
+            horizontal = lib.mkDefault 0.3;
+            vertical = lib.mkDefault 0.1;
+          };
         };
 
-        mouse = { };
-        trackpoint = { };
+        mouse = {
+          accel-profile = lib.mkDefault "flat";
+        };
+        trackpoint = lib.mkDefault { };
+        focus-follows-mouse._props = {
+          max-scroll-amount = lib.mkDefault "95%";
+        };
       };
 
       layout = {
-        gaps = 0;
-        center-focused-column = "never";
+        background-color = lib.mkDefault "transparent";
+        gaps = lib.mkDefault 8;
+        center-focused-column = lib.mkDefault "never";
 
-        preset-column-widths._children = [
+        preset-column-widths._children = lib.mkDefault [
           { proportion = 0.33333; }
           { proportion = 0.5; }
           { proportion = 0.66667; }
         ];
 
-        default-column-width.proportion = 0.5;
+        default-column-width.proportion = lib.mkDefault 0.5;
 
         focus-ring = {
-          width = 4;
-          active-color = "#7fc8ff";
-          inactive-color = "#505050";
+          width = lib.mkDefault 4;
+          active-color = lib.mkDefault "#7fc8ff";
+          inactive-color = lib.mkDefault "#505050";
         };
 
         border = {
-          off = { };
-          width = 4;
-          active-color = "#ffc87f";
-          inactive-color = "#505050";
-          urgent-color = "#9b0000";
+          off = lib.mkDefault { };
+          width = lib.mkDefault 4;
+          active-color = lib.mkDefault "#ffc87f";
+          inactive-color = lib.mkDefault "#505050";
+          urgent-color = lib.mkDefault "#9b0000";
         };
 
         shadow = {
-          softness = 30;
-          spread = 5;
+          softness = lib.mkDefault 30;
+          spread = lib.mkDefault 5;
           offset._props = {
-            x = 0;
-            y = 5;
+            x = lib.mkDefault 0;
+            y = lib.mkDefault 5;
           };
-          color = "#0007";
+          color = lib.mkDefault "#0007";
         };
 
         struts = { };
       };
 
-      _children = [
+      _children = lib.mkDefault [
         {
           spawn-at-startup._args = [ "waybar" ];
         }
@@ -66,11 +77,11 @@
 
       hotkey-overlay = { };
 
-      screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
+      screenshot-path = lib.mkDefault "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
 
       animations = { };
 
-      window-rule._children = [
+      window-rule._children = lib.mkDefault [
         {
           match._props.app-id = "^org\\.wezfurlong\\.wezterm$";
           default-column-width = { };
@@ -85,22 +96,22 @@
       ];
 
       binds = {
-        "Mod+Shift+Slash".show-hotkey-overlay = { };
+        "Mod+Shift+Slash".show-hotkey-overlay = lib.mkDefault { };
 
-        "Mod+T" = {
+        "Mod+T" = lib.mkDefault {
           _props.hotkey-overlay-title = "Open a Terminal: alacritty";
           spawn = [ "alacritty" ];
         };
-        "Mod+D" = {
+        "Mod+D" = lib.mkDefault {
           _props.hotkey-overlay-title = "Run an Application: fuzzel";
           spawn = [ "fuzzel" ];
         };
-        "Super+Alt+L" = {
+        "Super+Alt+L" = lib.mkDefault {
           _props.hotkey-overlay-title = "Lock the Screen: swaylock";
           spawn = [ "swaylock" ];
         };
 
-        "Super+Alt+S" = {
+        "Super+Alt+S" = lib.mkDefault {
           _props = {
             allow-when-locked = true;
             hotkey-overlay-title = null;
@@ -108,41 +119,41 @@
           spawn-sh = "pkill orca || exec orca";
         };
 
-        "XF86AudioRaiseVolume" = {
+        "XF86AudioRaiseVolume" = lib.mkDefault {
           _props.allow-when-locked = true;
           spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0";
         };
-        "XF86AudioLowerVolume" = {
+        "XF86AudioLowerVolume" = lib.mkDefault {
           _props.allow-when-locked = true;
           spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-";
         };
-        "XF86AudioMute" = {
+        "XF86AudioMute" = lib.mkDefault {
           _props.allow-when-locked = true;
           spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
         };
-        "XF86AudioMicMute" = {
+        "XF86AudioMicMute" = lib.mkDefault {
           _props.allow-when-locked = true;
           spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
         };
 
-        "XF86AudioPlay" = {
+        "XF86AudioPlay" = lib.mkDefault {
           _props.allow-when-locked = true;
           spawn-sh = "playerctl play-pause";
         };
-        "XF86AudioStop" = {
+        "XF86AudioStop" = lib.mkDefault {
           _props.allow-when-locked = true;
           spawn-sh = "playerctl stop";
         };
-        "XF86AudioPrev" = {
+        "XF86AudioPrev" = lib.mkDefault {
           _props.allow-when-locked = true;
           spawn-sh = "playerctl previous";
         };
-        "XF86AudioNext" = {
+        "XF86AudioNext" = lib.mkDefault {
           _props.allow-when-locked = true;
           spawn-sh = "playerctl next";
         };
 
-        "XF86MonBrightnessUp" = {
+        "XF86MonBrightnessUp" = lib.mkDefault {
           _props.allow-when-locked = true;
           spawn = [
             "brightnessctl"
@@ -151,7 +162,7 @@
             "+10%"
           ];
         };
-        "XF86MonBrightnessDown" = {
+        "XF86MonBrightnessDown" = lib.mkDefault {
           _props.allow-when-locked = true;
           spawn = [
             "brightnessctl"
@@ -161,164 +172,164 @@
           ];
         };
 
-        "Mod+O" = {
+        "Mod+O" = lib.mkDefault {
           _props.repeat = false;
           toggle-overview = { };
         };
 
-        "Mod+Q" = {
+        "Mod+Q" = lib.mkDefault {
           _props.repeat = false;
           close-window = { };
         };
 
-        "Mod+Left".focus-column-left = { };
-        "Mod+Down".focus-window-down = { };
-        "Mod+Up".focus-window-up = { };
-        "Mod+Right".focus-column-right = { };
-        "Mod+H".focus-column-left = { };
-        "Mod+J".focus-window-down = { };
-        "Mod+K".focus-window-up = { };
-        "Mod+L".focus-column-right = { };
+        "Mod+Left".focus-column-left = lib.mkDefault { };
+        "Mod+Down".focus-window-down = lib.mkDefault { };
+        "Mod+Up".focus-window-up = lib.mkDefault { };
+        "Mod+Right".focus-column-right = lib.mkDefault { };
+        "Mod+H".focus-column-left = lib.mkDefault { };
+        "Mod+J".focus-window-down = lib.mkDefault { };
+        "Mod+K".focus-window-up = lib.mkDefault { };
+        "Mod+L".focus-column-right = lib.mkDefault { };
 
-        "Mod+Ctrl+Left".move-column-left = { };
-        "Mod+Ctrl+Down".move-window-down = { };
-        "Mod+Ctrl+Up".move-window-up = { };
-        "Mod+Ctrl+Right".move-column-right = { };
-        "Mod+Ctrl+H".move-column-left = { };
-        "Mod+Ctrl+J".move-window-down = { };
-        "Mod+Ctrl+K".move-window-up = { };
-        "Mod+Ctrl+L".move-column-right = { };
+        "Mod+Ctrl+Left".move-column-left = lib.mkDefault { };
+        "Mod+Ctrl+Down".move-window-down = lib.mkDefault { };
+        "Mod+Ctrl+Up".move-window-up = lib.mkDefault { };
+        "Mod+Ctrl+Right".move-column-right = lib.mkDefault { };
+        "Mod+Ctrl+H".move-column-left = lib.mkDefault { };
+        "Mod+Ctrl+J".move-window-down = lib.mkDefault { };
+        "Mod+Ctrl+K".move-window-up = lib.mkDefault { };
+        "Mod+Ctrl+L".move-column-right = lib.mkDefault { };
 
-        "Mod+Home".focus-column-first = { };
-        "Mod+End".focus-column-last = { };
-        "Mod+Ctrl+Home".move-column-to-first = { };
-        "Mod+Ctrl+End".move-column-to-last = { };
+        "Mod+Home".focus-column-first = lib.mkDefault { };
+        "Mod+End".focus-column-last = lib.mkDefault { };
+        "Mod+Ctrl+Home".move-column-to-first = lib.mkDefault { };
+        "Mod+Ctrl+End".move-column-to-last = lib.mkDefault { };
 
-        "Mod+Shift+Left".focus-monitor-left = { };
-        "Mod+Shift+Down".focus-monitor-down = { };
-        "Mod+Shift+Up".focus-monitor-up = { };
-        "Mod+Shift+Right".focus-monitor-right = { };
-        "Mod+Shift+H".focus-monitor-left = { };
-        "Mod+Shift+J".focus-monitor-down = { };
-        "Mod+Shift+K".focus-monitor-up = { };
-        "Mod+Shift+L".focus-monitor-right = { };
+        "Mod+Shift+Left".focus-monitor-left = lib.mkDefault { };
+        "Mod+Shift+Down".focus-monitor-down = lib.mkDefault { };
+        "Mod+Shift+Up".focus-monitor-up = lib.mkDefault { };
+        "Mod+Shift+Right".focus-monitor-right = lib.mkDefault { };
+        "Mod+Shift+H".focus-monitor-left = lib.mkDefault { };
+        "Mod+Shift+J".focus-monitor-down = lib.mkDefault { };
+        "Mod+Shift+K".focus-monitor-up = lib.mkDefault { };
+        "Mod+Shift+L".focus-monitor-right = lib.mkDefault { };
 
-        "Mod+Shift+Ctrl+Left".move-column-to-monitor-left = { };
-        "Mod+Shift+Ctrl+Down".move-column-to-monitor-down = { };
-        "Mod+Shift+Ctrl+Up".move-column-to-monitor-up = { };
-        "Mod+Shift+Ctrl+Right".move-column-to-monitor-right = { };
-        "Mod+Shift+Ctrl+H".move-column-to-monitor-left = { };
-        "Mod+Shift+Ctrl+J".move-column-to-monitor-down = { };
-        "Mod+Shift+Ctrl+K".move-column-to-monitor-up = { };
-        "Mod+Shift+Ctrl+L".move-column-to-monitor-right = { };
+        "Mod+Shift+Ctrl+Left".move-column-to-monitor-left = lib.mkDefault { };
+        "Mod+Shift+Ctrl+Down".move-column-to-monitor-down = lib.mkDefault { };
+        "Mod+Shift+Ctrl+Up".move-column-to-monitor-up = lib.mkDefault { };
+        "Mod+Shift+Ctrl+Right".move-column-to-monitor-right = lib.mkDefault { };
+        "Mod+Shift+Ctrl+H".move-column-to-monitor-left = lib.mkDefault { };
+        "Mod+Shift+Ctrl+J".move-column-to-monitor-down = lib.mkDefault { };
+        "Mod+Shift+Ctrl+K".move-column-to-monitor-up = lib.mkDefault { };
+        "Mod+Shift+Ctrl+L".move-column-to-monitor-right = lib.mkDefault { };
 
-        "Mod+Page_Down".focus-workspace-down = { };
-        "Mod+Page_Up".focus-workspace-up = { };
-        "Mod+U".focus-workspace-down = { };
-        "Mod+I".focus-workspace-up = { };
-        "Mod+Ctrl+Page_Down".move-column-to-workspace-down = { };
-        "Mod+Ctrl+Page_Up".move-column-to-workspace-up = { };
-        "Mod+Ctrl+U".move-column-to-workspace-down = { };
-        "Mod+Ctrl+I".move-column-to-workspace-up = { };
+        "Mod+Page_Down".focus-workspace-down = lib.mkDefault { };
+        "Mod+Page_Up".focus-workspace-up = lib.mkDefault { };
+        "Mod+U".focus-workspace-down = lib.mkDefault { };
+        "Mod+I".focus-workspace-up = lib.mkDefault { };
+        "Mod+Ctrl+Page_Down".move-column-to-workspace-down = lib.mkDefault { };
+        "Mod+Ctrl+Page_Up".move-column-to-workspace-up = lib.mkDefault { };
+        "Mod+Ctrl+U".move-column-to-workspace-down = lib.mkDefault { };
+        "Mod+Ctrl+I".move-column-to-workspace-up = lib.mkDefault { };
 
-        "Mod+Shift+Page_Down".move-workspace-down = { };
-        "Mod+Shift+Page_Up".move-workspace-up = { };
-        "Mod+Shift+U".move-workspace-down = { };
-        "Mod+Shift+I".move-workspace-up = { };
+        "Mod+Shift+Page_Down".move-workspace-down = lib.mkDefault { };
+        "Mod+Shift+Page_Up".move-workspace-up = lib.mkDefault { };
+        "Mod+Shift+U".move-workspace-down = lib.mkDefault { };
+        "Mod+Shift+I".move-workspace-up = lib.mkDefault { };
 
-        "Mod+WheelScrollDown" = {
+        "Mod+WheelScrollDown" = lib.mkDefault {
           _props.cooldown-ms = 150;
           focus-workspace-down = { };
         };
-        "Mod+WheelScrollUp" = {
+        "Mod+WheelScrollUp" = lib.mkDefault {
           _props.cooldown-ms = 150;
           focus-workspace-up = { };
         };
-        "Mod+Ctrl+WheelScrollDown" = {
+        "Mod+Ctrl+WheelScrollDown" = lib.mkDefault {
           _props.cooldown-ms = 150;
           move-column-to-workspace-down = { };
         };
-        "Mod+Ctrl+WheelScrollUp" = {
+        "Mod+Ctrl+WheelScrollUp" = lib.mkDefault {
           _props.cooldown-ms = 150;
           move-column-to-workspace-up = { };
         };
 
-        "Mod+WheelScrollRight".focus-column-right = { };
-        "Mod+WheelScrollLeft".focus-column-left = { };
-        "Mod+Ctrl+WheelScrollRight".move-column-right = { };
-        "Mod+Ctrl+WheelScrollLeft".move-column-left = { };
+        "Mod+WheelScrollRight".focus-column-right = lib.mkDefault { };
+        "Mod+WheelScrollLeft".focus-column-left = lib.mkDefault { };
+        "Mod+Ctrl+WheelScrollRight".move-column-right = lib.mkDefault { };
+        "Mod+Ctrl+WheelScrollLeft".move-column-left = lib.mkDefault { };
 
-        "Mod+Shift+WheelScrollDown".focus-column-right = { };
-        "Mod+Shift+WheelScrollUp".focus-column-left = { };
-        "Mod+Ctrl+Shift+WheelScrollDown".move-column-right = { };
-        "Mod+Ctrl+Shift+WheelScrollUp".move-column-left = { };
+        "Mod+Shift+WheelScrollDown".focus-column-right = lib.mkDefault { };
+        "Mod+Shift+WheelScrollUp".focus-column-left = lib.mkDefault { };
+        "Mod+Ctrl+Shift+WheelScrollDown".move-column-right = lib.mkDefault { };
+        "Mod+Ctrl+Shift+WheelScrollUp".move-column-left = lib.mkDefault { };
 
-        "Mod+1".focus-workspace = 1;
-        "Mod+2".focus-workspace = 2;
-        "Mod+3".focus-workspace = 3;
-        "Mod+4".focus-workspace = 4;
-        "Mod+5".focus-workspace = 5;
-        "Mod+6".focus-workspace = 6;
-        "Mod+7".focus-workspace = 7;
-        "Mod+8".focus-workspace = 8;
-        "Mod+9".focus-workspace = 9;
-        "Mod+Ctrl+1".move-column-to-workspace = 1;
-        "Mod+Ctrl+2".move-column-to-workspace = 2;
-        "Mod+Ctrl+3".move-column-to-workspace = 3;
-        "Mod+Ctrl+4".move-column-to-workspace = 4;
-        "Mod+Ctrl+5".move-column-to-workspace = 5;
-        "Mod+Ctrl+6".move-column-to-workspace = 6;
-        "Mod+Ctrl+7".move-column-to-workspace = 7;
-        "Mod+Ctrl+8".move-column-to-workspace = 8;
-        "Mod+Ctrl+9".move-column-to-workspace = 9;
+        "Mod+1".focus-workspace = lib.mkDefault 1;
+        "Mod+2".focus-workspace = lib.mkDefault 2;
+        "Mod+3".focus-workspace = lib.mkDefault 3;
+        "Mod+4".focus-workspace = lib.mkDefault 4;
+        "Mod+5".focus-workspace = lib.mkDefault 5;
+        "Mod+6".focus-workspace = lib.mkDefault 6;
+        "Mod+7".focus-workspace = lib.mkDefault 7;
+        "Mod+8".focus-workspace = lib.mkDefault 8;
+        "Mod+9".focus-workspace = lib.mkDefault 9;
+        "Mod+Ctrl+1".move-column-to-workspace = lib.mkDefault 1;
+        "Mod+Ctrl+2".move-column-to-workspace = lib.mkDefault 2;
+        "Mod+Ctrl+3".move-column-to-workspace = lib.mkDefault 3;
+        "Mod+Ctrl+4".move-column-to-workspace = lib.mkDefault 4;
+        "Mod+Ctrl+5".move-column-to-workspace = lib.mkDefault 5;
+        "Mod+Ctrl+6".move-column-to-workspace = lib.mkDefault 6;
+        "Mod+Ctrl+7".move-column-to-workspace = lib.mkDefault 7;
+        "Mod+Ctrl+8".move-column-to-workspace = lib.mkDefault 8;
+        "Mod+Ctrl+9".move-column-to-workspace = lib.mkDefault 9;
 
-        "Mod+BracketLeft".consume-or-expel-window-left = { };
-        "Mod+BracketRight".consume-or-expel-window-right = { };
+        "Mod+BracketLeft".consume-or-expel-window-left = lib.mkDefault { };
+        "Mod+BracketRight".consume-or-expel-window-right = lib.mkDefault { };
 
-        "Mod+Comma".consume-window-into-column = { };
-        "Mod+Period".expel-window-from-column = { };
+        "Mod+Comma".consume-window-into-column = lib.mkDefault { };
+        "Mod+Period".expel-window-from-column = lib.mkDefault { };
 
-        "Mod+R".switch-preset-column-width = { };
-        "Mod+Shift+R".switch-preset-column-width-back = { };
+        "Mod+R".switch-preset-column-width = lib.mkDefault { };
+        "Mod+Shift+R".switch-preset-column-width-back = lib.mkDefault { };
 
-        "Mod+Ctrl+Shift+R".switch-preset-window-height = { };
-        "Mod+Ctrl+R".reset-window-height = { };
+        "Mod+Ctrl+Shift+R".switch-preset-window-height = lib.mkDefault { };
+        "Mod+Ctrl+R".reset-window-height = lib.mkDefault { };
 
-        "Mod+F".maximize-column = { };
-        "Mod+Shift+F".fullscreen-window = { };
+        "Mod+F".maximize-column = lib.mkDefault { };
+        "Mod+Shift+F".fullscreen-window = lib.mkDefault { };
 
-        "Mod+M".maximize-window-to-edges = { };
+        "Mod+M".maximize-window-to-edges = lib.mkDefault { };
 
-        "Mod+Ctrl+F".expand-column-to-available-width = { };
+        "Mod+Ctrl+F".expand-column-to-available-width = lib.mkDefault { };
 
-        "Mod+C".center-column = { };
+        "Mod+C".center-column = lib.mkDefault { };
 
-        "Mod+Ctrl+C".center-visible-columns = { };
+        "Mod+Ctrl+C".center-visible-columns = lib.mkDefault { };
 
-        "Mod+Minus".set-column-width = "-10%";
-        "Mod+Equal".set-column-width = "+10%";
+        "Mod+Minus".set-column-width = lib.mkDefault "-10%";
+        "Mod+Equal".set-column-width = lib.mkDefault "+10%";
 
-        "Mod+Shift+Minus".set-window-height = "-10%";
-        "Mod+Shift+Equal".set-window-height = "+10%";
+        "Mod+Shift+Minus".set-window-height = lib.mkDefault "-10%";
+        "Mod+Shift+Equal".set-window-height = lib.mkDefault "+10%";
 
-        "Mod+V".toggle-window-floating = { };
-        "Mod+Shift+V".switch-focus-between-floating-and-tiling = { };
+        "Mod+V".toggle-window-floating = lib.mkDefault { };
+        "Mod+Shift+V".switch-focus-between-floating-and-tiling = lib.mkDefault { };
 
-        "Mod+W".toggle-column-tabbed-display = { };
+        "Mod+W".toggle-column-tabbed-display = lib.mkDefault { };
 
-        "Print".screenshot = { };
-        "Ctrl+Print".screenshot-screen = { };
-        "Alt+Print".screenshot-window = { };
+        "Print".screenshot = lib.mkDefault { };
+        "Ctrl+Print".screenshot-screen = lib.mkDefault { };
+        "Alt+Print".screenshot-window = lib.mkDefault { };
 
-        "Mod+Escape" = {
+        "Mod+Escape" = lib.mkDefault {
           _props.allow-inhibiting = false;
           toggle-keyboard-shortcuts-inhibit = { };
         };
 
-        "Mod+Shift+E".quit = { };
-        "Ctrl+Alt+Delete".quit = { };
+        "Mod+Shift+E".quit = lib.mkDefault { };
+        "Ctrl+Alt+Delete".quit = lib.mkDefault { };
 
-        "Mod+Shift+P".power-off-monitors = { };
+        "Mod+Shift+P".power-off-monitors = lib.mkDefault { };
       };
     };
   };
