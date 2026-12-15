@@ -6,8 +6,8 @@
 {
   imports = [
     ../modules/home-manager
-    inputs.zen-browser.homeModules.beta
     inputs.hermes-agent.homeManagerModules.default
+    inputs.zen-browser.homeModules.beta
   ];
 
   # Home Manager needs a bit of information about you and the paths it should

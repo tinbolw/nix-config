@@ -13,9 +13,8 @@
         home-manager.follows = "home-manager";
       };
     };
-    hermes-agent = {
-      url = "github:NousResearch/hermes-agent";
-    };
+    hermes-agent.url = "github:NousResearch/hermes-agent";
+    skwd-wall.url = "github:liixini/skwd-wall/nix";
   };
   outputs =
     {
@@ -48,7 +47,7 @@
         };
         play = nixpkgs.lib.nixosSystem {
           inherit system;
-          specialArgs = { inherit pkgs-unstable; };
+          specialArgs = { inherit inputs pkgs-unstable; };
           modules = [
             ./hosts/nixos/play/configuration.nix
             ./modules/nixos
@@ -72,7 +71,7 @@
         # the path to your home.nix.
         modules = [
           ./home-manager/home.nix
-          ./rices/home-manager/functionfocused
+          ./rices/home-manager/default
         ];
 
         # Optionally use extraSpecialArgs
