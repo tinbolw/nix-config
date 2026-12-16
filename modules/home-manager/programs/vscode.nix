@@ -16,6 +16,8 @@
         jnoortheen.nix-ide
       ];
       userSettings = {
+        "editor.smoothScrolling" = true;
+        "editor.inertialScroll" = true;
         "editor.lineNumbers" = "relative";
         "editor.textMateWebAssembly" = true;
         "editor.experimentalGpuAcceleration" = "on";
