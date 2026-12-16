@@ -8,5 +8,6 @@
     git
     nixfmt
     nixd
+    tmux
   ];
 }
