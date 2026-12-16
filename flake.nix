@@ -38,7 +38,7 @@
       nixosConfigurations = {
         nixos-vm = nixpkgs.lib.nixosSystem {
           inherit system;
-          specialArgs = { inherit pkgs-unstable; };
+          specialArgs = { inherit inputs pkgs-unstable; };
           modules = [
             ./hosts/nixos/nixos-vm/configuration.nix
             ./modules/nixos
