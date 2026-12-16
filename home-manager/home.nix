@@ -6,7 +6,6 @@
 {
   imports = [
     ../modules/home-manager
-    inputs.hermes-agent.homeManagerModules.default
     inputs.zen-browser.homeModules.beta
   ];
 

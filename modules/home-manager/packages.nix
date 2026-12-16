@@ -34,5 +34,6 @@
     ])
     ++ (with pkgs-unstable; [
       keychain
-    ]);
+    ])
+    ++ [ inputs.hermes-light.packages.x86_64-linux.default ];
 }

@@ -13,8 +13,11 @@
         home-manager.follows = "home-manager";
       };
     };
-    hermes-agent.url = "github:NousResearch/hermes-agent";
     skwd-wall.url = "github:liixini/skwd-wall/nix";
+    hermes-light = {
+      url = "github:tinbolw/hermes-desktop-light";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     {
