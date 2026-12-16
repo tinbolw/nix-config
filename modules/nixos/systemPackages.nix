@@ -8,7 +8,7 @@
     nixfmt
     nixd
     tmux
-    ((vim { }).customize {
+    (vim.customize {
       name = "vim";
       vimrcConfig.customRC = ''
                 set number relativenumber
