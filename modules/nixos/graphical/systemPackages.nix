@@ -1,13 +1,21 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  pkgs-unstable,
+  ...
+}:
 
 {
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
-  environment.systemPackages = with pkgs; [
-    # for niri
-    xwayland-satellite
-    firefox
-    nautilus
-    discord-ptb
-  ];
+  environment.systemPackages =
+    (with pkgs; [
+      # for niri
+      xwayland-satellite
+      firefox
+      nautilus
+    ])
+    ++ (with pkgs-unstable; [
+      discord-ptb
+    ]);
 }
