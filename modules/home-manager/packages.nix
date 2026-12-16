@@ -12,7 +12,6 @@
   home.packages =
     (with pkgs; [
       fastfetch
-      chezmoi
       zoxide
       bitwarden-desktop
       # # Adds the 'hello' command to your environment. It prints a friendly
