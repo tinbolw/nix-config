@@ -6,7 +6,7 @@
   environment.systemPackages = with pkgs; [
     vim
     git
-    nixfmt-tree
+    nixfmt
     nixd
   ];
 }

@@ -24,7 +24,7 @@
         "nix.serverSettings" = {
           "nixd" = {
             "formatting" = {
-              "command" = [ "treefmt" ]; # Must match the formatter in home.packages
+              "command" = [ "nixfmt" ]; # Must match the formatter in home.packages
             };
           };
         };
