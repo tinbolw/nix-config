@@ -1,11 +1,5 @@
 { lib, ... }:
 {
-  imports = [
-    ./binds.nix
-    ./layer-rules.nix
-    ./window-rules.nix
-  ];
-
   wayland.windowManager.niri = {
     enable = true;
     enableDefaultConfig = false;

@@ -1,11 +1,19 @@
-{ config, pkgs, ... }:
-
 {
-  imports = [
-    ./systemPackages.nix
-    ./programs.nix
-    ./fonts.nix
-  ];
+  lib,
+  config,
+  pkgs,
+  ...
+}:
+
+let
+  dir = ./.;
+in
+{
+  imports = lib.mapAttrsToList (name: _: dir + "/${name}") (
+    lib.filterAttrs (
+      name: type: type == "regular" && lib.hasSuffix ".nix" name && name != "default.nix"
+    ) (builtins.readDir dir)
+  );
 
   # Set your time zone.
   time.timeZone = "America/Los_Angeles";

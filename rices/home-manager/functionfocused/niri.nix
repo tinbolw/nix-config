@@ -1,9 +1,5 @@
 { lib, ... }:
 {
-  imports = [
-    ../shared/niri
-  ];
-
   wayland.windowManager.niri = {
     settings = {
       _children = lib.mkAfter [

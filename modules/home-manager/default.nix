@@ -1,6 +1,6 @@
+{ lib, ... }:
 {
-  imports = [
-    ./packages.nix
-    ./programs
-  ];
+  imports = lib.filter (path: lib.hasSuffix ".nix" (toString path) && path != ./default.nix) (
+    lib.filesystem.listFilesRecursive ./.
+  );
 }
