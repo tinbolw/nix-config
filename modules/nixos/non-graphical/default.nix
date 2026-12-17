@@ -1,4 +1,9 @@
-{ lib, config, pkgs, ... }:
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 
 {
   imports = lib.filter (path: lib.hasSuffix ".nix" (toString path) && path != ./default.nix) (
