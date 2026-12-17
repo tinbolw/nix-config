@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797388554,
-        "narHash": "sha256-/AQn7o8x0g8mWC5rRIPdyt9e5zEi8OZlobKg/TKxbgc=",
+        "lastModified": 1797462832,
+        "narHash": "sha256-/6eSkrODkp9JITVF2GP6ZRGQ/1S+G0tK9SbQHf/B6n0=",
         "owner": "tinbolw",
         "repo": "hermes-desktop-light",
-        "rev": "f6b2fbc5750f69e73ab61065b720c6acc87b2cba",
+        "rev": "8e30c8d2f5650dbf085c60760c6a714807119228",
         "type": "github"
       },
       "original": {
