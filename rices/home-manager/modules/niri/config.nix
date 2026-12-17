@@ -4,6 +4,11 @@
     enable = true;
     enableDefaultConfig = false;
 
+    package = lib.mkDefault null;
+    systemd.enable = lib.mkDefault false;
+    xwaylandSatellitePackage = lib.mkDefault null;
+    portalPackage = lib.mkDefault null;
+
     settings = {
       input = {
         keyboard = {
