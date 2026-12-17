@@ -12,6 +12,7 @@
       extensions = with pkgs.nix-vscode-extensions.vscode-marketplace; [
         vscodevim.vim
         jnoortheen.nix-ide
+        openai.chatgpt
       ];
       userSettings = {
         "editor.smoothScrolling" = true;
