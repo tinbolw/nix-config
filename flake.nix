@@ -18,6 +18,7 @@
       url = "github:tinbolw/hermes-desktop-light";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
   };
   outputs =
     {
@@ -25,11 +26,19 @@
       nixpkgs,
       nixpkgs-unstable,
       home-manager,
+      nix-vscode-extensions,
       ...
     }@inputs:
     let
       system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
+      pkgs = import nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+        overlays = [
+          nix-vscode-extensions.overlays.default
+        ];
+      };
+
       pkgs-unstable = import nixpkgs-unstable {
         # Not automatically inherited
         inherit system;
