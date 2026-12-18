@@ -46,7 +46,7 @@
 
       desktopModules = [
         ./modules/nixos/graphical
-        ./rices/nixos/default
+        ./rices/nixos/simple
       ];
       hostModules = {
         nixos-vm = desktopModules;
