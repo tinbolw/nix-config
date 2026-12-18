@@ -7,6 +7,7 @@
 ├── modules              Reusable config blocks
 │   ├── home-manager
 │   ├── nixos
-│   └── programs         Program definitions
+│   ├── programs         Program definitions
+│   └── services         Service definitions
 └── rices                Rice-specific configs
 ```
