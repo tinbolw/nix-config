@@ -53,7 +53,7 @@
           specialArgs = { inherit inputs pkgs-unstable; };
           modules = [
             ./hosts/nixos/nixos-vm/configuration.nix
-            ./modules/nixos
+            ./modules/nixos/shared
             ./modules/nixos/graphical
             ./rices/nixos/default
           ];
@@ -63,7 +63,7 @@
           specialArgs = { inherit inputs pkgs-unstable; };
           modules = [
             ./hosts/nixos/play/configuration.nix
-            ./modules/nixos
+            ./modules/nixos/shared
             ./modules/nixos/graphical
             ./rices/nixos/default
           ];
@@ -73,7 +73,7 @@
           specialArgs = { inherit pkgs-unstable; };
           modules = [
             ./hosts/nixos/tinbolw-PC/configuration.nix
-            ./modules/nixos
+            ./modules/nixos/shared
           ];
         };
       };

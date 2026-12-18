@@ -1,18 +1,12 @@
 {
   lib,
-  config,
   pkgs,
   ...
 }:
 
-let
-  dir = ./.;
-in
 {
-  imports = lib.mapAttrsToList (name: _: dir + "/${name}") (
-    lib.filterAttrs (
-      name: type: type == "regular" && lib.hasSuffix ".nix" name && name != "default.nix"
-    ) (builtins.readDir dir)
+  imports = lib.filter (path: lib.hasSuffix ".nix" (toString path) && path != ./default.nix) (
+    lib.filesystem.listFilesRecursive ./.
   );
 
   # Set your time zone.
