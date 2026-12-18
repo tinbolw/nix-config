@@ -2,9 +2,9 @@
 ## Repository Layout
 ```
 .
-├── home-manager         Home Manager config
-├── hosts                Host-specific configs & hardware configs
-├── modules              Common configs across hosts and rices
+├── home-manager         Host-specific Home Manager configs
+├── hosts                Host-specific NixOS configs
+├── modules              Reusable config blocks
 │   ├── home-manager
 │   ├── nixos
 │   └── programs         Program definitions
