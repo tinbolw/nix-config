@@ -51,7 +51,7 @@
       hostModules = {
         nixos-vm = desktopModules;
         play = desktopModules;
-        tinbolw-PC = [ ];
+        tinbolw-PC = desktopModules;
       };
 
       mkSystem =

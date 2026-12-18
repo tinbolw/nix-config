@@ -33,10 +33,6 @@
 
   services.openssh.enable = true;
 
-  programs.niri.enable = true;
-  programs.foot.enable = true;
-  programs.firefox.enable = true;
-
   nix.settings = {
     extra-substituters = [
       "https://cache.nixos-cuda.org"
