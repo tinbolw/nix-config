@@ -13,6 +13,7 @@
         vscodevim.vim
         jnoortheen.nix-ide
         openai.chatgpt
+        icrawl.discord-vscode
       ];
       userSettings = {
         "editor.smoothScrolling" = true;
