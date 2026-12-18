@@ -84,6 +84,7 @@
         # the path to your home.nix.
         modules = [
           ./home-manager/home.nix
+          ./modules/home-manager/graphical
           ./rices/home-manager/default
         ];
 

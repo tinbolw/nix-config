@@ -1,8 +1,6 @@
 {
-  config,
   pkgs,
   pkgs-unstable,
-  inputs,
   ...
 }:
 
@@ -13,7 +11,6 @@
     (with pkgs; [
       fastfetch
       zoxide
-      bitwarden-desktop
       # # Adds the 'hello' command to your environment. It prints a friendly
       # # "Hello, world!" when run.
       # pkgs.hello
@@ -33,6 +30,5 @@
     ])
     ++ (with pkgs-unstable; [
       keychain
-    ])
-    ++ [ inputs.hermes-light.packages.x86_64-linux.default ];
+    ]);
 }
