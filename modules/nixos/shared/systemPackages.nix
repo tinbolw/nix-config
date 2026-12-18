@@ -6,7 +6,6 @@
   environment.systemPackages = with pkgs; [
     git
     nixfmt
-    nixd
     tmux
     (vim.customize {
       name = "vim";

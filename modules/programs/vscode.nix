@@ -1,11 +1,12 @@
 {
-  config,
   pkgs,
-  pkgs-unstable,
   ...
 }:
 
 {
+  home.packages = with pkgs; [
+    nixd
+  ];
   programs.vscode = {
     enable = true;
     profiles.default = {
@@ -26,7 +27,7 @@
         "nix.serverSettings" = {
           "nixd" = {
             "formatting" = {
-              "command" = [ "nixfmt" ]; # Must match the formatter in home.packages
+              "command" = [ "nixfmt" ];
             };
           };
         };
