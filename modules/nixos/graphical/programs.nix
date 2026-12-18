@@ -12,5 +12,4 @@
 {
   programs.niri.enable = true;
   programs.foot.enable = true;
-  programs.firefox.enable = true;
 }
