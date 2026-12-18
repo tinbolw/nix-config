@@ -1,6 +1,6 @@
 {
   imports = [
-    ../../programs/niri.nix
+    ../../programs/niri/nixos.nix
     ../../programs/foot.nix
   ];
 }
