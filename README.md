@@ -6,6 +6,7 @@
 ├── hosts                Host-specific configs & hardware configs
 ├── modules              Common configs across hosts and rices
 │   ├── home-manager
-│   └── nixos
+│   ├── nixos
+│   └── programs         Program definitions
 └── rices                Rice-specific configs
 ```
