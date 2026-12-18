@@ -5,7 +5,7 @@
 
 {
   imports = [
-    ../modules/home-manager
+    ../modules/home-manager/shared
     inputs.zen-browser.homeModules.beta
   ];
 
