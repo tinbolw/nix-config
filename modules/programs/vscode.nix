@@ -15,8 +15,11 @@
         jnoortheen.nix-ide
         openai.chatgpt
         icrawl.discord-vscode
+        ms-vscode-remote.remote-containers
       ];
       userSettings = {
+        "dev.containers.dockerComposePath" = "podman";
+        "dev.containers.dockerSocketPath" = "/run/user/1000/podman/podman.sock";
         "editor.smoothScrolling" = true;
         "editor.inertialScroll" = true;
         "editor.lineNumbers" = "relative";
