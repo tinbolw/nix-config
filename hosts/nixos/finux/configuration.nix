@@ -18,6 +18,15 @@
   wsl.enable = true;
   wsl.defaultUser = "tinbolw";
 
+  virtualisation = {
+    containers.enable = true;
+    podman = {
+      enable = true;
+      dockerCompat = true; # Optional: `docker` alias
+      defaultNetwork.settings.dns_enabled = true; # Helps container-to-container DNS
+    };
+  };
+
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken. It's perfectly fine and recommended to leave
