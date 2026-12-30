@@ -19,12 +19,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
+    nixos-wsl = {
+      url = "github:nix-community/NixOS-WSL/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     {
       nixpkgs,
       nixpkgs-unstable,
       home-manager,
+      nixos-wsl,
       ...
     }@inputs:
     let
@@ -52,6 +57,10 @@
         nixos-vm = desktopModules;
         play = desktopModules;
         tinbolw-PC = desktopModules;
+        finux = [
+          nixos-wsl.nixosModules.default
+          ./modules/nixos/non-graphical
+        ];
       };
 
       mkSystem =
