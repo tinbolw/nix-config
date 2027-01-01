@@ -29,6 +29,5 @@
       # '')
     ])
     ++ (with pkgs-unstable; [
-      keychain
     ]);
 }
