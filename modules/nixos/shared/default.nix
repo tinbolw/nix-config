@@ -42,4 +42,9 @@
   ];
 
   nix.settings.auto-optimise-store = true;
+
+  environment.variables = {
+    EDITOR = "vim";
+    VISUAL = "vim";
+  };
 }
