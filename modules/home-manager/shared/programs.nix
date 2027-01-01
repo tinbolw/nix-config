@@ -1,6 +1,6 @@
 {
   imports = [
-    ../../programs/git.nix
-    ../../programs/ssh.nix
+    ../programs/git.nix
+    ../programs/ssh.nix
   ];
 }

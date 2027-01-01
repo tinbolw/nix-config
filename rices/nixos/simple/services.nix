@@ -1,5 +1,5 @@
 {
   imports = [
-    ../../../modules/services/skwd-wall.nix
+    ../../../modules/nixos/services/skwd-wall.nix
   ];
 }

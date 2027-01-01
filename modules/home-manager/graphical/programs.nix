@@ -1,6 +1,6 @@
 {
   imports = [
-    ../../programs/vscode.nix
-    ../../programs/zen-browser.nix
+    ../programs/vscode.nix
+    ../programs/zen-browser.nix
   ];
 }

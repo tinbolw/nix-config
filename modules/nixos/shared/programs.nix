@@ -1,8 +1,7 @@
 {
   imports = [
-    ../../programs/fish.nix
-    ../../programs/vim.nix
+    ../programs/fish.nix
+    ../programs/ssh.nix
+    ../programs/vim.nix
   ];
-
-  programs.ssh.startAgent = true;
 }

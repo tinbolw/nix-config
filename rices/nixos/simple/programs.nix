@@ -1,5 +1,5 @@
 {
   imports = [
-    ../../../modules/programs/dux-shell.nix
+    ../../../modules/nixos/programs/dux-shell.nix
   ];
 }

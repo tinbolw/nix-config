@@ -2,6 +2,6 @@
   imports = [
     ./home.nix
     ../modules/home-manager/non-graphical
-    ../modules/programs/vscode.nix
+    ../modules/home-manager/programs/vscode.nix
   ];
 }
